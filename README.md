@@ -4,7 +4,7 @@
 
 > Discover emerging opportunities. Validate with evidence. Measure every prediction.
 
-**Status:** Phase 0 — Foundation | **Roadmap:** v0.1 | **Updated:** 2026-11-29
+**Status:** Phase 0 — Foundation | **Roadmap:** v0.2 | **Updated:** 2026-11-30
 
 ## Vision
 
@@ -12,7 +12,7 @@ Skynet combines global news, macroeconomic developments, sector relationships, c
 
 ## Initial scope
 
-- NSE/BSE equities; proposed universe: point-in-time Nifty 500 constituents.
+- India-first NSE/BSE equities; target all eligible supported Indian listed equities, with a staged pilot (point-in-time Nifty 500 is a candidate, not a permanent limit).
 - Global events affecting Indian companies; event-driven and positional research.
 - Proposed forecast horizons: 1, 5, 20 and 60 trading days.
 - Long-only paper trading first; exit signals require position context.
@@ -117,20 +117,21 @@ Missing validated probabilities must be null. HOLD/EXIT require position context
 | Layer | Candidate |
 |---|---|
 | Backend | Python, FastAPI, Pydantic |
-| Storage | PostgreSQL; optional pgvector |
+| Storage | SQLite for local prototype; PostgreSQL and optional pgvector when justified |
 | Analytics | Pandas/Polars, NumPy, scikit-learn; LightGBM/XGBoost if justified |
-| AI | OpenAI API, structured outputs; evaluate Agents SDK |
+| AI | Provider-neutral structured adapters; reusable skills; evaluate MCP and runtime models within approved budget |
 | Scheduling | Simple scheduler first; Redis/Celery or managed queues if warranted |
 | Backtesting | Reproducible Python engine; evaluate vectorbt/Backtrader |
 | Frontend | Next.js after research contracts stabilize |
 | Operations | Docker, GitHub Actions, structured logs, secret management |
 
-Prefer a modular monolith initially. Hosting and vendors remain undecided.
+Prefer a modular monolith initially. Codex is the primary development tool; runtime model selection remains open. Intelligence engine and CLI take precedence over UI. Vercel is a candidate for a later personal prototype interface, not an assumed continuous worker host. Initial subscription budget: INR 1,999/month inclusive of ChatGPT; no additional paid services without explicit approval.
 
 ## Development roadmap
 
 ### Phase 0 — Foundation (current)
 - [x] Create private repository and commit foundational README.
+- [x] Document preliminary India-first architecture, engineering rules, skill catalogue, research references and budget policy.
 - [ ] Establish repository layout, Python environment, linting, tests and CI.
 - [ ] Document scope, decisions, data licensing, threat model and evaluation protocol.
 - [ ] Define instrument, event and research-run schemas.
@@ -255,13 +256,26 @@ GitHub is the source of truth. Use only the authorized whitehatwiz account.
 | Name and owner | Agreed: Skynet / whitehatwiz |
 | Private repository | Verified |
 | Architecture and roadmap | Documented; provisional |
-| Providers, budget and data rights | Not selected |
+| Budget | INR 1,999/month subscription baseline; zero incremental spend |
+| Providers and data rights | Candidates documented; approval and validation pending |
 | Implementation, live feeds, agents and models | Not started |
 | Backtesting and paper trading | Not started |
 
 **Next action:** establish Phase 0 project scaffolding, test suite and CI, then define data schemas and select initial permitted data sources.
 
-Open decisions: data budget, exact universe, horizons, contracts, hosting, latency requirements, evaluation thresholds and whether the project remains private.
+Open decisions: exact pilot universe, horizons, data contracts, runtime models, hosting, latency requirements and evaluation thresholds.
+
+## Phase 0 documentation
+
+- [Engineering instructions](AGENTS.md)
+- [Architecture and Sprint 001](docs/architecture.md)
+- [India-market intelligence](docs/india-market-intelligence.md)
+- [Competitive research catalogue](docs/competitive-research.md)
+- [Data sources and approval process](docs/data-sources.md)
+- [Skills catalogue](docs/skills-catalogue.md)
+- [Budget policy](docs/budget.md)
+
+These documents describe planned capabilities and preliminary research, not tested integrations. Threat model, detailed evaluation protocol, executable schemas and CI remain pending.
 
 ## Disclaimer
 
