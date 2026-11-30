@@ -26,3 +26,21 @@ Record owner, endpoint, licence/terms URL and date, permission scope, quotas, fr
 
 ## Adapter requirements
 Stable source IDs, source/publication/availability/ingestion timestamps, content hash, schema version, permitted evidence pointer, retries/backoff, rate limits, explicit missing/stale status. Cache only permitted content with TTL and invalidation. Keep durable derived research only as permitted. Use synthetic fixtures until a source is approved. Measure source-to-ingestion delay and coverage; no claim of live data until measured.
+
+## Official documentation review — 2026-11-30
+
+| Candidate | Documented capability | Decision |
+|---|---|---|
+| [Upstox Analytics Token](https://upstox.com/developer/api-documentation/announcements/analytics-token/) | Free, read-only, one-year credential; market data, historical, fundamentals, news and WebSocket categories | First feasibility test; no account/token created |
+| [Upstox usage policy](https://upstox.com/developer/api-documentation/api-usage-policy/) | Private analysis, local storage, long-term retention, ML research and personal paper trading allowed; redistribution prohibited | Private local use only; clarify external AI processing and derived outputs before sending provider data to models |
+| [Upstox feed V3](https://upstox.com/developer/api-documentation/v3/get-market-data-feed/) | Standard two connections; up to 5000 instrument keys in LTPC mode; full mode limits differ | Verify instrument entitlement, combined limits, latency, reconnection and gaps; never infer full market coverage |
+| [Angel One SmartAPI](https://smartapi.angelone.in/faq) | Advertises free historical data and live WebSocket | Alternative; verify account requirements and data rights |
+| [NSE MCP](https://www.nseindia.in/nse-mcp) | Bhavcopy: 3500+ equities, five years, daily refresh, up to three months of history per call; separate CM Market Live interface; no key/sign-up advertised | Informational research only; no unrestricted streaming assumption; no training/fine-tuning rights granted |
+| [NSE reports](https://www.nseindia.in/all-reports) | Public daily bhavcopy and security files | Verify automated acquisition and retention rights before ingestion |
+| [Zerodha MCP](https://zerodha.com/products/mcp/) | Free interactive assistant integration; market and account functions | Read-only allowlist only; verify quotas and usage rights |
+| [Kite Connect](https://zerodha.com/products/api/) | INR 500/month live and historical data plan; free personal API excludes these | Paid fallback; disabled |
+| [GDELT](https://gdeltproject.org/data.html) | Global knowledge graph refreshed every 15 minutes | Event discovery pilot; test India relevance; publisher rights separate |
+
+NSE MCP endpoints documented: https://mcp.nseindia.in/bhavcopy/cm/mcp and https://mcp.nseindia.in/cmmkt/mcp . NSE disclaimer restricts commercial use and does not grant training or fine-tuning permission. See [data usage policy](https://betanseapi.nseindia.com/static/market-data/nse-data-policy) and [non-display data](https://www.nseindia.com/static/market-data/non-display-data). Public access is not blanket permission.
+
+All findings are documentation-level only. No authentication, endpoint tests, bulk download or load tests performed. No source is approved for automated production use yet.
