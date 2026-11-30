@@ -4,7 +4,7 @@
 
 > Discover emerging opportunities. Validate with evidence. Measure every prediction.
 
-**Status:** Phase 0 — Foundation | **Roadmap:** v0.2 | **Updated:** 2026-11-30
+**Status:** Phase 0 — Foundation | **Roadmap:** v0.3 | **Updated:** 2026-11-30
 
 ## Vision
 
@@ -133,7 +133,8 @@ Prefer a modular monolith initially. Codex is the primary development tool; runt
 - [x] Create private repository and commit foundational README.
 - [x] Document preliminary India-first architecture, engineering rules, skill catalogue, research references and budget policy.
 - [ ] Establish repository layout, Python environment, linting, tests and CI.
-- [ ] Document scope, decisions, data licensing, threat model and evaluation protocol.
+- [x] Draft operating workflow, architectural decision, threat model and evaluation protocol.
+- [ ] Review data licensing, finalize threat model and evaluation acceptance criteria.
 - [ ] Define instrument, event and research-run schemas.
 - [ ] Select initial providers and reproducible sample dataset.
 
@@ -274,8 +275,14 @@ Open decisions: exact pilot universe, horizons, data contracts, runtime models, 
 - [Data sources and approval process](docs/data-sources.md)
 - [Skills catalogue](docs/skills-catalogue.md)
 - [Budget policy](docs/budget.md)
+- [Runtime AI feasibility](docs/runtime-ai.md)
+- [Draft evaluation protocol](docs/evaluation.md)
+- [Operating workflow](docs/workflow.md)
+- [ADR 0001 — Intelligence foundation](docs/adr/0001-intelligence-foundation.md)
+- [Draft threat model](docs/security.md)
+- [Sprint 001 implementation handoff](docs/sprint-001.md)
 
-These documents describe planned capabilities and preliminary research, not tested integrations. Threat model, detailed evaluation protocol, executable schemas and CI remain pending.
+These documents describe planned capabilities and preliminary research, not tested integrations. Threat model and evaluation protocol are drafted, not validated. Final thresholds, executable schemas and CI remain pending. Official documentation review prioritizes Upstox Analytics for private market data and Sign in with ChatGPT for eligible local AI requests; neither has been authenticated or load-tested. See linked feasibility documents.
 
 ## Disclaimer
 

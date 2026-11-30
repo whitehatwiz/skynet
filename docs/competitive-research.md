@@ -24,3 +24,10 @@ Status: preliminary references from prior research; not a code audit or adoption
 
 ## Evaluation queue
 First inspect TradingAgents, Anthropic financial services, Qlib, FinMem, and official NSE data interfaces. Record pinned commit/version, SPDX licence and compatibility, dependencies, test results, source rights, latency, cost and adopt/adapt/reject rationale. No code imported, licences independently verified or benchmarks reproduced in this document. Build our own minimal contracts before choosing a framework.
+
+## Targeted upstream review — 2026-11-30
+- [TradingAgents graph setup](https://github.com/TauricResearch/TradingAgents/blob/main/tradingagents/graph/setup.py) and [graph execution](https://github.com/TauricResearch/TradingAgents/blob/main/tradingagents/graph/trading_graph.py): parallel analyst branches, bounded tool/debate rounds and coordinated synthesis. Adapt bounded execution and checkpoint ideas, not the full dependency graph. Our first workflow uses a single orchestrator and explicit persisted states.
+- [Anthropic financial services](https://github.com/anthropics/financial-services) and its [skill creator](https://github.com/anthropics/financial-services/tree/main/plugins/vertical-plugins/financial-analysis/skills/skill-creator): separate financial verticals, skills, connectors and references. Adapt the skill contract pattern; no copying without licence verification.
+- [FinMem paper](https://arxiv.org/abs/2311.13743): layered memory, profiling and decision modules. Adopt separated cache, working hypotheses and durable evidence; reject unvalidated memory-driven trading scores.
+- [Qlib](https://github.com/microsoft/qlib) and [licence](https://github.com/microsoft/qlib/blob/main/LICENSE): modular quantitative workflows and point-in-time support; MIT licence documented. Defer dependency until baseline evaluation needs warrant it; separately review data rights.
+Review based on publicly indexed upstream documentation and selected source-file descriptions, not full local checkout or execution. No external source code incorporated, no comparative benchmarks or pinned dependency audit. See ADR 0001 for decisions.
