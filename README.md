@@ -274,8 +274,10 @@ Open decisions: exact pilot universe, horizons, data contracts, runtime models, 
 - [Data sources and approval process](docs/data-sources.md)
 - [Skills catalogue](docs/skills-catalogue.md)
 - [Budget policy](docs/budget.md)
+- [Runtime AI feasibility](docs/runtime-ai.md)
+- [Draft evaluation protocol](docs/evaluation.md)
 
-These documents describe planned capabilities and preliminary research, not tested integrations. Threat model, detailed evaluation protocol, executable schemas and CI remain pending.
+These documents describe planned capabilities and preliminary research, not tested integrations. Threat model, final evaluation thresholds, executable schemas and CI remain pending. Official documentation review prioritizes Upstox Analytics for private market data and Sign in with ChatGPT for eligible local AI requests; neither has been authenticated or load-tested. See linked feasibility documents.
 
 ## Disclaimer
 
