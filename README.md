@@ -4,17 +4,17 @@
 
 > Discover emerging opportunities. Validate with evidence. Measure every prediction.
 
-**Status:** Phase 0 — Foundation | **Roadmap:** v0.3 | **Updated:** 2026-11-30
+**Status:** Phase 0 — Foundation | **Roadmap:** v0.4 | **Updated:** 2026-12-09
 
 ## Vision
 
-Skynet combines global news, macroeconomic developments, sector relationships, company fundamentals, market behaviour and statistical models to identify emerging investment opportunities. Its goal is measurable risk-adjusted outperformance against suitable benchmarks after costs, not guaranteed returns or near-perfect predictions.
+Skynet prioritizes continuous market observation, price and volume anomalies, statistical models and sector relationships, with targeted news, macroeconomic developments and company fundamentals to identify emerging investment opportunities. Its goal is measurable risk-adjusted outperformance against suitable benchmarks after costs, not guaranteed returns or near-perfect predictions.
 
 ## Initial scope
 
 - India-first NSE/BSE equities; target all eligible supported Indian listed equities, with a staged pilot (point-in-time Nifty 500 is a candidate, not a permanent limit).
 - Global events affecting Indian companies; event-driven and positional research.
-- Proposed forecast horizons: 1, 5, 20 and 60 trading days.
+- Proposed forecast horizons: intraday and 1, 5, 20 and 60 trading days.
 - Long-only paper trading first; exit signals require position context.
 - Human approval before real capital deployment. No autonomous execution, derivatives or public recommendations in the MVP.
 
@@ -125,76 +125,23 @@ Missing validated probabilities must be null. HOLD/EXIT require position context
 | Frontend | Next.js after research contracts stabilize |
 | Operations | Docker, GitHub Actions, structured logs, secret management |
 
-Prefer a modular monolith initially. Codex is the primary development tool; runtime model selection remains open. Intelligence engine and CLI take precedence over UI. Vercel is a candidate for a later personal prototype interface, not an assumed continuous worker host. Initial subscription budget: INR 1,999/month inclusive of ChatGPT; no additional paid services without explicit approval.
+Prefer a modular monolith initially. ChatGPT and local Claude Code may collaborate on development under AGENTS.md; runtime model selection remains open. Intelligence engine and CLI take precedence over UI. Vercel is a candidate for a later personal prototype interface, not an assumed continuous worker host. Initial subscription budget: INR 1,999/month inclusive of ChatGPT; no additional paid services without explicit approval.
 
 ## Development roadmap
 
-### Phase 0 — Foundation (current)
-- [x] Create private repository and commit foundational README.
-- [x] Document preliminary India-first architecture, engineering rules, skill catalogue, research references and budget policy.
-- [ ] Establish repository layout, Python environment, linting, tests and CI.
-- [x] Draft operating workflow, architectural decision, threat model and evaluation protocol.
-- [ ] Review data licensing, finalize threat model and evaluation acceptance criteria.
-- [ ] Define instrument, event and research-run schemas.
-- [ ] Select initial providers and reproducible sample dataset.
+Phase 0 remains the current phase. [Roadmap v0.4](docs/market-first-roadmap.md) governs sequencing; [ADR 0002](docs/adr/0002-market-first.md) records the change from news-first to market-first. Prior roadmap remains in Git history.
 
-**Exit gate:** clean checkout runs tests; data access and scope documented; schemas and baseline evaluation plan reviewed.
+- [x] Private repository and foundational design documentation.
+- [ ] Sprint 000: review and merge research consolidation.
+- [ ] Sprint 001: minimal package, typed contracts, CI and synthetic replay.
+- [ ] Sprint 002: pinned upstream audit and permitted provider feasibility.
+- [ ] Sprint 003: whole-market radar, streaming and recovery.
+- [ ] Sprint 004: strategy engine and historical validation.
+- [ ] Sprint 005: targeted research and signal fusion.
+- [ ] Sprint 006: prospective live paper trading.
+- [ ] Sprint 007: portfolio, security and regulatory review.
 
-### Phase 1 — Market intelligence MVP
-- [ ] Implement source adapters, scheduled ingestion, retries and deduplication.
-- [ ] Store provenance and normalized timestamped events.
-- [ ] Classify events by sector, impact direction, horizon and materiality.
-- [ ] Map events to companies with evidence and confidence limitations.
-- [ ] Produce daily intelligence reports and event audit trail.
-- [ ] Test source failures, malformed inputs, stale data and prompt injection.
-
-**Exit gate:** reproducible daily scan from permitted sources, citation checks and tested failure handling.
-
-### Phase 2 — Financial research engine
-- [ ] Implement security master and point-in-time universe.
-- [ ] Ingest prices, corporate actions, filings and fundamentals.
-- [ ] Build features and sector-relative comparisons.
-- [ ] Add financial quality, valuation, momentum, volatility and liquidity analysis.
-- [ ] Implement freshness, gap and reconciliation checks.
-
-**Exit gate:** tested, reproducible company snapshots with no known future-data leakage.
-
-### Phase 3 — Coordinated intelligence
-- [ ] Implement structured research skills and orchestrator.
-- [ ] Introduce independent risk review and conflict handling.
-- [ ] Add schema validation, source tracing, budgets and abstention.
-- [ ] Persist reports and immutable signals.
-- [ ] Evaluate against labeled events and company mappings.
-
-**Exit gate:** repeatable event-to-report workflow with auditable risk decisions.
-
-### Phase 4 — Prediction and backtesting
-- [ ] Define return labels, horizons and benchmarks.
-- [ ] Run event studies and implement baselines.
-- [ ] Train candidate models on point-in-time features.
-- [ ] Calibrate probabilities and measure coverage and uncertainty.
-- [ ] Backtest with costs, liquidity and realistic execution.
-- [ ] Compare against baselines on untouched data; document failures.
-
-**Exit gate:** reproducible out-of-sample evaluation meets pre-registered criteria, or documented rejection and iteration.
-
-### Phase 5 — Live paper trading
-- [ ] Integrate permitted streaming or scheduled feeds.
-- [ ] Schedule runs, event triggers and closing reconciliation.
-- [ ] Simulate orders and maintain paper portfolio ledger.
-- [ ] Monitor latency, costs, data quality, drift and outcomes.
-- [ ] Build dashboard and evidence-backed alerts.
-
-**Exit gate:** prospectively recorded performance over an agreed observation period; no real orders enabled.
-
-### Phase 6 — Portfolio intelligence and production review
-- [ ] Add sizing, exposure, correlation and drawdown controls.
-- [ ] Establish runbooks, backup/restore and incident response.
-- [ ] Review data contracts and applicable SEBI research/advisory/algo-trading obligations with qualified professionals.
-- [ ] Decide whether real execution or commercial distribution is justified.
-- [ ] Require explicit human approval for expansion into live trading.
-
-**Exit gate:** documented security, regulatory, operational and performance review. Live trading remains disabled unless separately authorized.
+No real orders, production deployment or additional spend authorized. The foundation exit gate requires a clean checkout with passing tests, documented data scope and reviewed schemas and evaluation plan. All executable milestones remain pending.
 
 ## Proposed repository layout
 
@@ -262,12 +209,15 @@ GitHub is the source of truth. Use only the authorized whitehatwiz account.
 | Implementation, live feeds, agents and models | Not started |
 | Backtesting and paper trading | Not started |
 
-**Next action:** establish Phase 0 project scaffolding, test suite and CI, then define data schemas and select initial permitted data sources.
+**Next action:** review and merge Sprint 000, then establish Phase 0 scaffolding, tests, CI and typed contracts.
 
 Open decisions: exact pilot universe, horizons, data contracts, runtime models, hosting, latency requirements and evaluation thresholds.
 
 ## Phase 0 documentation
 
+- [Market-first roadmap v0.4](docs/market-first-roadmap.md)
+- [Sprint 000 — candidate and strategy audit](docs/sprint-000.md)
+- [ADR 0002 — Market-first intelligence](docs/adr/0002-market-first.md)
 - [Engineering instructions](AGENTS.md)
 - [Architecture and Sprint 001](docs/architecture.md)
 - [India-market intelligence](docs/india-market-intelligence.md)

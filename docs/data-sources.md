@@ -44,3 +44,6 @@ Stable source IDs, source/publication/availability/ingestion timestamps, content
 NSE MCP endpoints documented: https://mcp.nseindia.in/bhavcopy/cm/mcp and https://mcp.nseindia.in/cmmkt/mcp . NSE disclaimer restricts commercial use and does not grant training or fine-tuning permission. See [data usage policy](https://betanseapi.nseindia.com/static/market-data/nse-data-policy) and [non-display data](https://www.nseindia.com/static/market-data/non-display-data). Public access is not blanket permission.
 
 All findings are documentation-level only. No authentication, endpoint tests, bulk download or load tests performed. No source is approved for automated production use yet.
+
+## Market-first feasibility priorities (2026-12-09)
+Keep Upstox Analytics as initial candidate per prior documentation; evaluate Angel One and DhanHQ as alternatives subject to fresh official terms and costs. Zerodha MCP and NSE MCP are on-demand research candidates, not presumed continuous streams. Compare coverage and modes for actual price, cumulative volume and depth fields; missing fields disable dependent strategies. Measure exchange-to-receipt delay, gaps, reconnect and entitlement. No new provider approved, no paid fallback enabled. DhanHQ documentation: https://dhanhq.co/docs/v2/live-market-feed/ .
