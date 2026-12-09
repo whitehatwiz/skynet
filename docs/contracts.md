@@ -1,6 +1,6 @@
 # Market data and signal contracts (SKY-001B)
 
-Status: implemented in `src/skynet/contracts/`; verified only by synthetic unit tests. No feed, strategy, risk engine, persistence, replay or order component exists. Nothing here shows that any real market observation is correct, complete or live.
+Status: implemented in `src/skynet/contracts/`; verified only by synthetic unit tests. Local persistence is implemented in `src/skynet/storage/`; see [storage](storage.md). No feed, strategy, risk engine, replay or order component exists. Nothing here shows that any real market observation is correct, complete or live.
 
 All contracts are standard-library frozen, slotted, keyword-only dataclasses. Construction validates every field at runtime and normalizes timestamps to UTC. Invalid input raises `ContractValidationError` (a `ValueError`) with a message `Contract.field: problem`. Contract validation never reads the system clock.
 
@@ -171,6 +171,6 @@ A research or paper-trading candidate. It is not an order: there is no quantity,
 
 * Validation is structural: it cannot tell whether a price is plausible, a bar is correct, an ISIN exists, or an evidence reference resolves.
 * No cross-record checks except `validate_instrument_registry`; gaps, duplicates, out-of-order updates, revision ordering and volume regressions are not detected, only representable.
-* No serialization, persistence or replay formats are defined. Enums are `StrEnum` so values are stable strings for later use.
+* Serialization and persistence formats are defined in [storage](storage.md). Replay format remains pending. Enums are `StrEnum` so values are stable strings.
 * Contracts are defined with INR/NSE/BSE only; other currencies or venues need a deliberate extension.
 * `HOLD`, `WATCH`, `AVOID` and `ABSTAIN` have no extra semantic rules beyond the common ones.

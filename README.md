@@ -141,7 +141,7 @@ Phase 0 remains the current phase. [Roadmap v0.4](docs/market-first-roadmap.md) 
 - [ ] Sprint 006: prospective live paper trading.
 - [ ] Sprint 007: portfolio, security and regulatory review.
 
-No real orders, production deployment or additional spend authorized. The foundation exit gate requires a clean checkout with passing tests, documented data scope and reviewed schemas and evaluation plan. SKY-001A foundation and SKY-001B typed contracts merged (PRs #4 and #6); persistence, replay and later gates remain pending.
+No real orders, production deployment or additional spend authorized. The foundation exit gate requires a clean checkout with passing tests, documented data scope and reviewed schemas and evaluation plan. SKY-001A foundation, SKY-001B typed contracts and SKY-001C SQLite persistence merged (PRs #4, #6 and #8); replay and later gates remain pending.
 
 ## Proposed repository layout
 
@@ -210,7 +210,7 @@ GitHub is the source of truth. Use only the authorized whitehatwiz account.
 | Live feeds, agents and models | Not started |
 | Backtesting and paper trading | Not started |
 
-**Next action:** verify local SKY-001B baseline, then implement SKY-001C SQLite persistence and immutable decision ledger.
+**Next action:** verify local SKY-001C baseline, then implement SKY-001D synthetic market replay.
 
 Open decisions: exact pilot universe, horizons, data contracts, runtime models, hosting, latency requirements and evaluation thresholds.
 
@@ -235,8 +235,10 @@ Open decisions: exact pilot universe, horizons, data contracts, runtime models, 
 - [SKY-001A validation record](docs/validation/sky-001a.md)
 - [Market data and signal contracts](docs/contracts.md)
 - [SKY-001B validation record](docs/validation/sky-001b.md)
+- [SQLite storage and research ledger](docs/storage.md)
+- [SKY-001C validation record](docs/validation/sky-001c.md)
 
-These documents describe planned capabilities and preliminary research, not tested integrations. Threat model and evaluation protocol are drafted, not validated. Six typed market and signal contract families are implemented and tested; final thresholds, persistence and remaining research schemas are pending. Foundation CI is operational. Official documentation review prioritizes Upstox Analytics for private market data and Sign in with ChatGPT for eligible local AI requests; neither has been authenticated or load-tested. See linked feasibility documents.
+These documents describe planned capabilities and preliminary research, not tested integrations. Threat model and evaluation protocol are drafted, not validated. Six typed market and signal contract families and local SQLite persistence are implemented and tested; replay, final thresholds and remaining research schemas are pending. Foundation CI is operational. Official documentation review prioritizes Upstox Analytics for private market data and Sign in with ChatGPT for eligible local AI requests; neither has been authenticated or load-tested. See linked feasibility documents.
 
 ## Disclaimer
 
