@@ -1,0 +1,34 @@
+[project]
+name = "skynet"
+# Single authoritative package version. skynet.__version__ reads it from the
+# installed distribution metadata; do not duplicate it elsewhere.
+version = "0.1.0"
+description = "India-first market intelligence and quantitative research platform (Phase 0 foundation)."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+skynet = "skynet.__main__:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.8",
+]
+
+[build-system]
+requires = ["uv_build==0.13.13"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
