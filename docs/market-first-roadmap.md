@@ -1,5 +1,5 @@
 # Roadmap v0.4 — Market-first
-Status: accepted direction, 2026-12-09. Sprint 000 and SKY-001A merged; remaining executable milestones pending. Existing Phase 0 foundation gate remains mandatory. Prior roadmap in Git history remains available; this document governs sequencing after merge.
+Status: accepted direction, 2026-12-09. Sprint 000, SKY-001A and SKY-001B merged; remaining executable milestones pending. Existing Phase 0 foundation gate remains mandatory. Prior roadmap in Git history remains available; this document governs sequencing after merge.
 
 | Sprint | Scope | Exit gate |
 |---|---|---|
@@ -23,4 +23,4 @@ Scanner batch p99 <100 ms and qualifying signal <1 s from receipt for supported 
 Research hypothesis -> implementation -> replay tests -> chronological validation -> frozen holdout -> prospective paper -> review. Reject or quarantine on evidence failure. Version parameters, features, dataset, cost model and acceptance rules; never retune on holdout and call it independent. Require human review before promotion. No profit ceiling or target return asserted.
 
 ## Next action
-Synchronize SKY-001A integration corrections, then execute SKY-001B typed market data and signal contracts using local Claude Code. Sprint 002 audit may proceed separately in an isolated workspace, but no upstream dependency enters core before review.
+Verify the local SKY-001B baseline, then execute SKY-001C SQLite persistence and immutable decision ledger using local Claude Code. Sprint 002 audit may proceed separately in an isolated workspace, but no upstream dependency enters core before review.
