@@ -1,10 +1,12 @@
 # Core intelligence operating workflow
-Status: approved direction, design only. 2026-11-30. India-first, private research, no live orders. Subscription ceiling INR 1999/month; zero incremental spend.
+Status: design only. Updated 2026-12-09; see ADR 0002 and roadmap v0.4. India-first, private research, no live orders. Subscription ceiling INR 1999/month; zero incremental spend.
 
 ## Operating loops
 1. Universe reconciliation: ingest permitted instrument master; deduplicate by ISIN while retaining exchange listings; maintain eligible/excluded counts and reasons.
 2. Market observation: update every eligible instrument from entitled feed mode; maintain exchange timestamps, freshness and sequence gaps; reconnect with bounded backoff and reconcile missing intervals. LTPC is not full depth or volume: do not infer unavailable fields.
-3. Event observation: collect permitted filings, policies and news; retain source and availability timestamps; deduplicate exact documents and cluster related events, preserving independent corroboration.
+3. Market-first triggering: deterministic features and versioned strategy hypotheses run on eligible fresh data; route material anomalies to bounded research. Reject stale or incomplete inputs, expire candidates independently of AI, and record all decisions. The following event observation is contextual, not a prerequisite.
+
+3a. Event observation: collect permitted filings, policies and news; retain source and availability timestamps; deduplicate exact documents and cluster related events, preserving independent corroboration.
 4. Research scheduling: enqueue material company/sector events, abnormal market behaviour, scheduled fundamental refreshes and overdue coverage. Fairness: age pending jobs, track unprocessed instruments, and reconcile all eligible companies daily; no silent exclusions.
 5. Research orchestration: resolve instrument identity, load point-in-time evidence and relevant memory, run event and exposure skills, call tested computational tools for historical/financial checks, generate bull/base/bear thesis; separate risk review challenges evidence. Persist report or abstention before outcome.
 6. Outcome loop: at each horizon reconcile actual eligible market outcome and benchmark, fees and limitations; append outcome; evaluate frozen model/skill versions. No automatic production model changes.
