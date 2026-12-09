@@ -1,5 +1,5 @@
 # Intelligence-first architecture
-Status: Phase 0 design; not implemented. README governs phase gates. Target all supported Indian equities; use staged pilots and expose coverage gaps.
+Status: Phase 0 design; not implemented. README and market-first-roadmap.md govern phase gates; ADR 0002 supersedes event-first ordering. Target all supported Indian equities; use staged pilots and expose coverage gaps.
 
 ## Boundaries
 - Acquisition adapters: permitted feeds, polling/streaming as supported, source timestamps, quotas and failure status.
@@ -11,7 +11,9 @@ Status: Phase 0 design; not implemented. README governs phase gates. Target all 
 - Observability: run IDs, source freshness, queue lag, coverage, errors and cost ledger. No secrets/restricted payloads in logs.
 
 ## Data flow
-Permitted source -> normalized event -> dedup/cache -> verified evidence -> India exposure mapping -> company research -> counter-thesis -> report or abstain -> append-only research record -> outcome evaluation.
+Permitted stream -> normalized market update -> freshness/coverage gate -> deterministic market state and features -> versioned anomaly/strategy evaluation -> risk and signal expiry gate -> immutable candidate/abstention -> paper outcome evaluation. Targeted AI evidence investigation runs separately; it cannot delay expiry or risk checks. Official disclosures and news retain the existing optional event-to-research workflow.
+
+Market contracts to add: MarketUpdate (instrument, source/event/receipt time, sequence if exposed, nullable price/volume/depth, quality); Bar (interval, close availability, completeness, revision); StrategyVersion (parameters, fields, horizon, validation status); SignalCandidate (strategy version, cutoff, expiry, position context, risk result). Reconcile duplicates, gaps and reconnects; never infer missing volume from LTPC. Use synthetic replay before live streaming.
 
 ## Initial contracts (design targets)
 Instrument: stable ID, ISIN, exchange symbols, listing intervals, eligibility.
