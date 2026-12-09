@@ -132,7 +132,7 @@ Prefer a modular monolith initially. ChatGPT and local Claude Code may collabora
 Phase 0 remains the current phase. [Roadmap v0.4](docs/market-first-roadmap.md) governs sequencing; [ADR 0002](docs/adr/0002-market-first.md) records the change from news-first to market-first. Prior roadmap remains in Git history.
 
 - [x] Private repository and foundational design documentation.
-- [ ] Sprint 000: review and merge research consolidation.
+- [x] Sprint 000: research consolidation merged (PR #3).
 - [ ] Sprint 001: minimal package, typed contracts, CI and synthetic replay.
 - [ ] Sprint 002: pinned upstream audit and permitted provider feasibility.
 - [ ] Sprint 003: whole-market radar, streaming and recovery.
@@ -141,7 +141,7 @@ Phase 0 remains the current phase. [Roadmap v0.4](docs/market-first-roadmap.md) 
 - [ ] Sprint 006: prospective live paper trading.
 - [ ] Sprint 007: portfolio, security and regulatory review.
 
-No real orders, production deployment or additional spend authorized. The foundation exit gate requires a clean checkout with passing tests, documented data scope and reviewed schemas and evaluation plan. All executable milestones remain pending.
+No real orders, production deployment or additional spend authorized. The foundation exit gate requires a clean checkout with passing tests, documented data scope and reviewed schemas and evaluation plan. SKY-001A foundation merged (PR #4); typed contracts, persistence, replay and later gates remain pending.
 
 ## Proposed repository layout
 
@@ -206,10 +206,11 @@ GitHub is the source of truth. Use only the authorized whitehatwiz account.
 | Architecture and roadmap | Documented; provisional |
 | Budget | INR 1,999/month subscription baseline; zero incremental spend |
 | Providers and data rights | Candidates documented; approval and validation pending |
-| Implementation, live feeds, agents and models | Not started |
+| Python foundation, CLI, tests and CI | Implemented; PR #4 validation passed |
+| Live feeds, agents and models | Not started |
 | Backtesting and paper trading | Not started |
 
-**Next action:** review and merge Sprint 000, then establish Phase 0 scaffolding, tests, CI and typed contracts.
+**Next action:** synchronize local SKY-001A corrections, then implement SKY-001B typed market data and signal contracts.
 
 Open decisions: exact pilot universe, horizons, data contracts, runtime models, hosting, latency requirements and evaluation thresholds.
 
@@ -231,8 +232,9 @@ Open decisions: exact pilot universe, horizons, data contracts, runtime models, 
 - [ADR 0001 — Intelligence foundation](docs/adr/0001-intelligence-foundation.md)
 - [Draft threat model](docs/security.md)
 - [Sprint 001 implementation handoff](docs/sprint-001.md)
+- [SKY-001A validation record](docs/validation/sky-001a.md)
 
-These documents describe planned capabilities and preliminary research, not tested integrations. Threat model and evaluation protocol are drafted, not validated. Final thresholds, executable schemas and CI remain pending. Official documentation review prioritizes Upstox Analytics for private market data and Sign in with ChatGPT for eligible local AI requests; neither has been authenticated or load-tested. See linked feasibility documents.
+These documents describe planned capabilities and preliminary research, not tested integrations. Threat model and evaluation protocol are drafted, not validated. Final thresholds and executable schemas remain pending; foundation CI is operational. Official documentation review prioritizes Upstox Analytics for private market data and Sign in with ChatGPT for eligible local AI requests; neither has been authenticated or load-tested. See linked feasibility documents.
 
 ## Disclaimer
 
