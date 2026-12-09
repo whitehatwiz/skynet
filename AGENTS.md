@@ -12,5 +12,8 @@ Read README.md and relevant docs before changing code. Work exclusively in white
 - Tests must cover normal, malformed, duplicate, stale and unavailable data. No live services required for unit tests. Use labelled synthetic fixtures. Run lint, format check and tests before claiming success; report exact commands and failures.
 - Update README milestones and relevant docs/ADRs with verified changes. Summarize commits, validation, blockers and next action. Never imply autonomous scans or live feeds exist before implementation and verification.
 
+## Market-first workflow
+Follow docs/market-first-roadmap.md and ADR 0002. Local Claude Code may implement and test in isolation; ChatGPT reviews evidence and architecture. Claude must not push, trade, deploy, spend or access real broker credentials. Audit upstream in a disposable no-secrets environment before adopting any dependencies. Use deterministic strategy and risk paths; AI investigation cannot block freshness or expiry. No strategy promotion without independently reviewed validation. See docs/sprint-000.md.
+
 ## First implementation task
 Create a minimal installable Python package, lock dependencies, configure lint/tests/CI, and provide a local CLI health check. No dashboard, paid provider, broker orders or agent framework required. See docs/architecture.md and docs/budget.md.
